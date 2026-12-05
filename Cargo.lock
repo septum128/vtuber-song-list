@@ -2577,9 +2577,9 @@ dependencies = [
 
 [[package]]
 name = "loco-gen"
-version = "1.3.1"
+version = "1.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "af1ade71308faaa75e011a88f14ba06442077791dc7cf0a116ff0d31cf7b437a"
+checksum = "07d98f7271c491e9dde831f59614f828b7174a77c63e1572c975de74b1ec67df"
 dependencies = [
  "chrono",
  "clap",
@@ -2600,9 +2600,9 @@ dependencies = [
 
 [[package]]
 name = "loco-rs"
-version = "1.3.1"
+version = "1.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8aa30671d3a487b08a61cec5e9d9b9764cdf73e7df074fd1618811935214e076"
+checksum = "e3e843a8b7e1541611b48dbbc7da4b04681db1166bd2e2d80c774faa97bbfb60"
 dependencies = [
  "argon2",
  "async-trait",
@@ -2624,6 +2624,7 @@ dependencies = [
  "heck 0.5.0",
  "hmac 0.12.1",
  "http",
+ "http-body-util",
  "include_dir",
  "lettre",
  "loco-gen",
