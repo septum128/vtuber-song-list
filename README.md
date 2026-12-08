@@ -95,8 +95,11 @@ doppler run -- cargo loco task fetch_channel_icons
 # バックエンド起動
 cargo loco start
 
-# テスト実行
-DATABASE_URL=postgres://loco:loco@localhost:5432/vtuber-song-list_development cargo test --all-features --all
+# テスト用DBの作成（初回のみ）
+docker compose exec postgres createdb -U loco vtuber-song-list_test
+
+# テスト実行（接続先のDBは作り直されるため、開発用DBを指定しないこと）
+DATABASE_URL=postgres://loco:loco@localhost:5432/vtuber-song-list_test cargo test --all-features --all
 
 # Lint
 cargo clippy --all-features -- -D warnings -W clippy::pedantic -W clippy::nursery -W rust-2018-idioms
