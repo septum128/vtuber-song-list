@@ -5,6 +5,14 @@ updates:
     schedule:
       interval: "weekly"
     target-branch: "staging"
+    groups:
+      # react and react-dom must have the exact same version.
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
     ignore:
       # Keep type definitions in line with the runtime Node version (22);
       # bump the major version manually when the runtime is upgraded.
