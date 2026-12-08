@@ -4,5 +4,5 @@ use vtuber_song_list::app::App;
 
 #[tokio::main]
 async fn main() -> loco_rs::Result<()> {
-    cli::main::<App, Migrator>().await
+    Box::pin(cli::main::<App, Migrator>()).await
 }
