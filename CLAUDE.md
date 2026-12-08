@@ -8,11 +8,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # Start the server
 cargo loco start
 
+# Create the test database (first time only)
+docker compose exec postgres createdb -U loco vtuber-song-list_test
+
 # Run all tests (requires PostgreSQL and Redis)
-DATABASE_URL=postgres://loco:loco@localhost:5432/vtuber-song-list_development REDIS_URL=redis://localhost:6379 cargo test --all-features --all
+# Never point DATABASE_URL at the development database: tests drop and recreate all tables
+DATABASE_URL=postgres://loco:loco@localhost:5432/vtuber-song-list_test REDIS_URL=redis://localhost:6379 cargo test --all-features --all
 
 # Run a single test
-DATABASE_URL=postgres://... cargo test <test_name>
+DATABASE_URL=postgres://loco:loco@localhost:5432/vtuber-song-list_test cargo test <test_name>
 
 # Lint
 cargo clippy --all-features -- -D warnings -W clippy::pedantic -W clippy::nursery -W rust-2018-idioms
