@@ -21,7 +21,7 @@
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.92.0",
     "sass": "^1.108.2",
-    "styled-components": "^6.6.0",
+    "styled-components": "^6.7.0",
     "swr": "^2.5.1"
   },
   "packageManager": "pnpm@10.32.1",
@@ -45,11 +45,11 @@
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.20.18",
-    "@testing-library/dom": "^10.4.1",
+    "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.10",
-    "@types/node": "^22.20.5",
+    "@types/node": "^22.20.7",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "eslint": "^9.0.0",
@@ -58,7 +58,7 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "ts-node": "^10.9.2",
-    "typescript": "^5.7.0",
+    "typescript": "^6.0.3",
     "wrangler": "^4.170.0"
   }
 }
