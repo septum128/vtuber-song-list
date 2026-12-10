@@ -6,3 +6,12 @@ body {
   min-height: 100vh;
 }
 
+
+// Song list: on narrow screens the title column takes the remaining width and
+// its content is truncated to a single line (see SongTitleCell).
+@include media-breakpoint-down(md) {
+  .song-title-cell {
+    width: 100%;
+    max-width: 0;
+  }
+}
