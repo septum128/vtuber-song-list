@@ -121,13 +121,18 @@ export function SongItemRow({
           </div>
         </td>
         {showEdit && (
-          <td className="align-middle text-center" style={{ width: "5rem" }}>
+          <td className="align-middle text-center song-edit-cell">
             <button
               type="button"
-              className="btn btn-sm btn-outline-secondary"
+              className="btn btn-sm btn-outline-secondary text-nowrap"
               onClick={() => setModalOpen(true)}
+              aria-label="修正を提案"
+              title="修正を提案"
             >
-              修正を提案
+              <span className="d-none d-md-inline">修正を提案</span>
+              <span className="d-md-none" aria-hidden="true">
+                &#x1f4dd;
+              </span>
             </button>
           </td>
         )}
