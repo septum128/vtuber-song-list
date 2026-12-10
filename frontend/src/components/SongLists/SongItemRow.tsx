@@ -6,6 +6,7 @@ import { FavoriteButton } from "./FavoriteButton";
 import { Modal } from "@/components/Common/Modal";
 import { SongDiffList } from "./SongDiffList";
 import { SongDiffForm } from "./SongDiffForm";
+import { SongTitleCell } from "./SongTitleCell";
 import { useSongDiffs } from "@/hooks/useSongDiffs";
 
 type Props = {
@@ -96,16 +97,14 @@ export function SongItemRow({
             <span className="font-monospace small text-body-secondary">—</span>
           )}
         </td>
-        <td className="align-middle">
-          {diff.title ?? <span className="text-body-secondary">未設定</span>}
-        </td>
-        <td className="align-middle small">
+        <SongTitleCell title={diff.title} author={diff.author} />
+        <td className="align-middle small d-none d-md-table-cell">
           {diff.author ?? <span className="text-body-secondary">—</span>}
         </td>
         {showChannel && (
           <td className="align-middle small">{video.channel_custom_name}</td>
         )}
-        <td className="align-middle small">
+        <td className="align-middle small d-none d-md-table-cell">
           <a
             href={youtubeUrl(video.video_id)}
             target="_blank"
