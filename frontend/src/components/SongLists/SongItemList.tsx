@@ -50,11 +50,17 @@ export function SongItemList({
             <tr>
               {showFavorite && <th scope="col" style={{ width: "2rem" }} />}
               <th scope="col">時間</th>
-              <th scope="col">曲名</th>
-              <th scope="col">アーティスト</th>
+              <th scope="col" className="song-title-cell">
+                曲名
+              </th>
+              <th scope="col" className="d-none d-md-table-cell">
+                アーティスト
+              </th>
               {showChannel && <th scope="col">Vtuber</th>}
-              <th scope="col">動画</th>
-              {showEdit && <th scope="col" style={{ width: "5rem" }} />}
+              <th scope="col" className="d-none d-md-table-cell">
+                動画
+              </th>
+              {showEdit && <th scope="col" className="song-edit-cell" />}
             </tr>
           </thead>
           <tbody>

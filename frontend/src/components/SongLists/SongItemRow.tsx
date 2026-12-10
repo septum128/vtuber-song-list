@@ -6,6 +6,7 @@ import { FavoriteButton } from "./FavoriteButton";
 import { Modal } from "@/components/Common/Modal";
 import { SongDiffList } from "./SongDiffList";
 import { SongDiffForm } from "./SongDiffForm";
+import { SongTitleCell } from "./SongTitleCell";
 import { useSongDiffs } from "@/hooks/useSongDiffs";
 
 type Props = {
@@ -96,16 +97,14 @@ export function SongItemRow({
             <span className="font-monospace small text-body-secondary">—</span>
           )}
         </td>
-        <td className="align-middle">
-          {diff.title ?? <span className="text-body-secondary">未設定</span>}
-        </td>
-        <td className="align-middle small">
+        <SongTitleCell title={diff.title} author={diff.author} />
+        <td className="align-middle small d-none d-md-table-cell">
           {diff.author ?? <span className="text-body-secondary">—</span>}
         </td>
         {showChannel && (
           <td className="align-middle small">{video.channel_custom_name}</td>
         )}
-        <td className="align-middle small">
+        <td className="align-middle small d-none d-md-table-cell">
           <a
             href={youtubeUrl(video.video_id)}
             target="_blank"
@@ -122,13 +121,18 @@ export function SongItemRow({
           </div>
         </td>
         {showEdit && (
-          <td className="align-middle text-center" style={{ width: "5rem" }}>
+          <td className="align-middle text-center song-edit-cell">
             <button
               type="button"
-              className="btn btn-sm btn-outline-secondary"
+              className="btn btn-sm btn-outline-secondary text-nowrap"
               onClick={() => setModalOpen(true)}
+              aria-label="修正を提案"
+              title="修正を提案"
             >
-              修正を提案
+              <span className="d-none d-md-inline">修正を提案</span>
+              <span className="d-md-none" aria-hidden="true">
+                &#x1f4dd;
+              </span>
             </button>
           </td>
         )}
