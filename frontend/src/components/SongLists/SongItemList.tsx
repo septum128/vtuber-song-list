@@ -60,7 +60,7 @@ export function SongItemList({
               <th scope="col" className="d-none d-md-table-cell">
                 動画
               </th>
-              {showEdit && <th scope="col" style={{ width: "5rem" }} />}
+              {showEdit && <th scope="col" className="song-edit-cell" />}
             </tr>
           </thead>
           <tbody>
