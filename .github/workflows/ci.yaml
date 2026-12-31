@@ -6,6 +6,9 @@ on:
       - main
       - staging
   pull_request:
+  # 手動実行: フロントの lint・テスト・デプロイだけを動かす（デプロイは main / staging のみ）。
+  # NEXT_PUBLIC_* のシークレットを変えたあとの再デプロイに使う。
+  workflow_dispatch:
 
 env:
   RUST_TOOLCHAIN: stable
@@ -27,8 +30,10 @@ jobs:
     steps:
       - name: Checkout the code
         uses: actions/checkout@v4
+      # 手動実行では比較元が決まらないので飛ばす（出力は空になり、後続は event_name で判定する）
       - uses: dorny/paths-filter@v3
         id: filter
+        if: github.event_name != 'workflow_dispatch'
         with:
           filters: |
             backend:
@@ -49,7 +54,7 @@ jobs:
     name: Check Style
     runs-on: ubuntu-latest
     needs: changes
-    if: needs.changes.outputs.backend == 'true'
+    if: github.event_name != 'workflow_dispatch' && needs.changes.outputs.backend == 'true'
 
     permissions:
       contents: read
@@ -71,7 +76,7 @@ jobs:
     name: Run Clippy
     runs-on: ubuntu-latest
     needs: changes
-    if: needs.changes.outputs.backend == 'true'
+    if: github.event_name != 'workflow_dispatch' && needs.changes.outputs.backend == 'true'
 
     permissions:
       contents: read
@@ -94,7 +99,7 @@ jobs:
     name: Run Tests
     runs-on: ubuntu-latest
     needs: changes
-    if: needs.changes.outputs.backend == 'true'
+    if: github.event_name != 'workflow_dispatch' && needs.changes.outputs.backend == 'true'
 
     permissions:
       contents: read
@@ -144,7 +149,7 @@ jobs:
     name: Frontend Lint
     runs-on: ubuntu-latest
     needs: changes
-    if: needs.changes.outputs.frontend == 'true'
+    if: needs.changes.outputs.frontend == 'true' || github.event_name == 'workflow_dispatch'
 
     permissions:
       contents: read
@@ -175,7 +180,7 @@ jobs:
     name: Frontend Tests
     runs-on: ubuntu-latest
     needs: changes
-    if: needs.changes.outputs.frontend == 'true'
+    if: needs.changes.outputs.frontend == 'true' || github.event_name == 'workflow_dispatch'
 
     permissions:
       contents: read
@@ -205,8 +210,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: [changes, frontend-lint, frontend-test]
     if: >-
-      needs.changes.outputs.frontend == 'true' &&
-      github.event_name == 'push' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && needs.changes.outputs.frontend == 'true')) &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging')
 
     permissions:
