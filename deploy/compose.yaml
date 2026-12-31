@@ -1,0 +1,55 @@
+# 自宅サーバ用の compose ファイル（Cloudflare Tunnel 経由で公開）
+#
+# 使い方は deploy/README.md を参照。
+# 環境ごとにディレクトリを分け、このファイルと .env を置いて使う想定。
+# app / postgres のポートはホストに公開しない。外からは cloudflared 経由でのみ到達できる。
+
+services:
+  app:
+    image: ghcr.io/septum128/vtuber-song-list:${IMAGE_TAG:-main}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://loco:${POSTGRES_PASSWORD:?}@postgres:5432/${POSTGRES_DB:-vtuber-song-list_production}
+      PORT: "5150"
+      APP_HOST: ${APP_HOST:?}
+      FRONTEND_URL: ${FRONTEND_URL:?}
+      JWT_SECRET: ${JWT_SECRET:?}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+      CLOUDFLARE_EMAIL_FROM: ${CLOUDFLARE_EMAIL_FROM:-}
+      ADMIN_NOTIFICATION_EMAIL: ${ADMIN_NOTIFICATION_EMAIL:-}
+
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: loco
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: ${POSTGRES_DB:-vtuber-song-list_production}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loco -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?}
+    depends_on:
+      - app
+
+volumes:
+  pgdata:

@@ -48,3 +48,6 @@ frontend/tsconfig.tsbuildinfo
 
 # Test coverage
 frontend/coverage/
+
+# Self-hosted deploy secrets
+deploy/.env
