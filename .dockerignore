@@ -8,3 +8,4 @@ frontend/
 .envrc.sample
 .env.sample
 docker-compose.yaml
+deploy/
